@@ -198,4 +198,115 @@ theorem checked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
   rw [← value_eq tn td N M hn hd order]
   exact ⟨asEncl_sound W _, asEncl_sound W _⟩
 
+/-! ### Bounded-size interval recurrence
+
+Round after every multiplication instead of constructing the exact rational
+rising factorial at a Q80 endpoint. The original rational evaluator remains
+available for comparison. Every rounding radius is carried into the endpoint
+margin; the analytic EM remainder is unchanged. -/
+
+private def ratFx (Q : Nat) (r : ℚ) : Fx :=
+  Fx.ofRat (decide (r.num < 0)) r.num.natAbs r.den Q
+
+private theorem ratFx_sound {Q : Nat} (hQ : 0 < Q) (r : ℚ) :
+    (ratFx Q r).Encloses Q (r : ℝ) := by
+  have eq : (r : ℝ) = sfrac (decide (r.num < 0)) r.num.natAbs r.den := by
+    rw [Rat.cast_def]
+    cases r.num <;> simp [sfrac, Int.cast_negSucc]
+    ring
+  rw [eq]
+  exact Fx.ofRat_encloses hQ r.den_pos _
+
+private def FixedContains (Q : Nat) (a : Fx × Fx) (z : ℂ) : Prop :=
+  a.1.Encloses Q z.re ∧ a.2.Encloses Q z.im
+
+private def plusFx (a b : Fx × Fx) : Fx × Fx :=
+  (a.1.add b.1, a.2.add b.2)
+
+private def timesFx (Q : Nat) (a b : Fx × Fx) : Fx × Fx :=
+  ((Fx.mulExact Q a.1 b.1).sub (Fx.mulExact Q a.2 b.2),
+   (Fx.mulExact Q a.1 b.2).add (Fx.mulExact Q a.2 b.1))
+
+private def scaleFx (Q : Nat) (r : ℚ) (a : Fx × Fx) : Fx × Fx :=
+  let v := ratFx Q r
+  (Fx.mulExact Q v a.1, Fx.mulExact Q v a.2)
+
+private def factorFx (Q : Nat) (t : ℚ) (N j : Nat) : Fx × Fx :=
+  (ratFx Q (((1/2 : ℚ)+j)/N), ratFx Q (t/N))
+
+private theorem plusFx_sound {Q : Nat} {a b : Fx × Fx} {z w : ℂ}
+    (ha : FixedContains Q a z) (hb : FixedContains Q b w) :
+    FixedContains Q (plusFx a b) (z+w) :=
+  ⟨Fx.add_encloses ha.1 hb.1, Fx.add_encloses ha.2 hb.2⟩
+
+private theorem timesFx_sound {Q : Nat} (hQ : 0 < Q) {a b : Fx × Fx} {z w : ℂ}
+    (ha : FixedContains Q a z) (hb : FixedContains Q b w) :
+    FixedContains Q (timesFx Q a b) (z*w) :=
+  ⟨Fx.sub_encloses (Fx.mulExact_encloses hQ ha.1 hb.1) (Fx.mulExact_encloses hQ ha.2 hb.2),
+   Fx.add_encloses (Fx.mulExact_encloses hQ ha.1 hb.2) (Fx.mulExact_encloses hQ ha.2 hb.1)⟩
+
+private theorem scaleFx_sound {Q : Nat} (hQ : 0 < Q) (r : ℚ) {a : Fx × Fx} {z : ℂ}
+    (ha : FixedContains Q a z) : FixedContains Q (scaleFx Q r a) ((r : ℂ)*z) := by
+  constructor
+  · simpa [scaleFx, Complex.mul_re] using Fx.mulExact_encloses hQ (ratFx_sound hQ r) ha.1
+  · simpa [scaleFx, Complex.mul_im] using Fx.mulExact_encloses hQ (ratFx_sound hQ r) ha.2
+
+private theorem factorFx_sound {Q : Nat} (hQ : 0 < Q) (t : ℚ) (N j : Nat) :
+    FixedContains Q (factorFx Q t N j) (embed (factor t N j)) :=
+  ⟨ratFx_sound hQ _, ratFx_sound hQ _⟩
+
+private def sumFromFx (Q : Nat) (t : ℚ) (N k : Nat) (p : Fx × Fx) : List Entry → Fx × Fx
+  | [] => (Fx.zero, Fx.zero)
+  | b :: bs =>
+    let next := timesFx Q (timesFx Q p (factorFx Q t N (2*k-1))) (factorFx Q t N (2*k))
+    plusFx (scaleFx Q (b.value / (2*k).factorial) p) (sumFromFx Q t N (k+1) next bs)
+
+private theorem sumFromFx_sound {Q : Nat} (hQ : 0 < Q) (t : ℚ) (N : Nat)
+    (bs : List Entry) (k : Nat) (p : Pair) (fp : Fx × Fx)
+    (hp : FixedContains Q fp (embed p)) :
+    FixedContains Q (sumFromFx Q t N k fp bs) (embed (sumFrom t N k p bs)) := by
+  induction bs generalizing k p fp with
+  | nil => exact ⟨Fx.zero_encloses, Fx.zero_encloses⟩
+  | cons b bs ih =>
+    simp only [sumFromFx, sumFrom, plus_eq, scale_eq]
+    apply plusFx_sound (scaleFx_sound hQ _ hp)
+    apply ih
+    rw [times_eq, times_eq]
+    exact timesFx_sound hQ (timesFx_sound hQ hp (factorFx_sound hQ t N _))
+      (factorFx_sound hQ t N _)
+
+private def fixedValue (tn td N M Q : Nat) : Fx × Fx :=
+  let t : ℚ := (tn : ℚ) / td
+  let d := td*td+4*(tn*tn)
+  let quotient := (ratFx Q (-((2*N*(td*td) : ℕ) : ℚ)/(d:ℚ)),
+    ratFx Q (-((4*N*(tn*td) : ℕ) : ℚ)/(d:ℚ)))
+  plusFx (plusFx quotient (ratFx Q (1/2), Fx.zero))
+    (sumFromFx Q t N 1 (factorFx Q t N 0) (table.take M))
+
+private theorem fixedValue_sound (tn td N M Q : Nat) (hQ : 0 < Q) :
+    FixedContains Q (fixedValue tn td N M Q) (embed (value tn td N M)) := by
+  simp only [fixedValue, value, plus_eq]
+  apply plusFx_sound
+  · apply plusFx_sound
+    · exact ⟨ratFx_sound hQ _, ratFx_sound hQ _⟩
+    · exact ⟨ratFx_sound hQ _, Fx.zero_encloses⟩
+  · exact sumFromFx_sound hQ _ _ _ _ _ _ (factorFx_sound hQ _ _ _)
+
+/-- Fixed-point EM multiplier with an explicit outward rounding radius. -/
+def fixedProjected (tn td N M W : Nat) : Encl × Encl :=
+  let Q := dyadic W
+  let v := fixedValue tn td N M Q
+  (v.1.toEncl Q, v.2.toEncl Q)
+
+theorem fixedChecked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
+    (order : M ≤ table.length) (ok : fixedProjected tn td N M W = (x,y)) :
+    let s := 1/2+I*(sfrac false tn td : ℝ)
+    Enclosure.Complex.IsNear (analytic s N M)
+      x.neg x.cn x.cd x.rn x.rd y.neg y.cn y.cd y.rn y.rd := by
+  obtain ⟨rfl,rfl⟩ := Prod.mk.inj ok
+  dsimp only
+  rw [← value_eq tn td N M hn hd order]
+  have h := fixedValue_sound tn td N M (dyadic W) (by unfold dyadic; positivity)
+  exact ⟨Fx.toEncl_encloses h.1, Fx.toEncl_encloses h.2⟩
+
 end Buthe.StageTwo.HighEndpoint.EMTail

@@ -19,6 +19,7 @@ name = "ProofModules"
 globs = [
   "Buthe.+",
   "FastArith",
+  "EMTailRegression",
   "First448Rows",
   "First768Rows",
   "First776Rows",

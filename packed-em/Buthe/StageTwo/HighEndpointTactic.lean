@@ -9,19 +9,26 @@ namespace Buthe.StageTwo.HighEndpoint
 open Lean Meta Elab Tactic BSN Enclosure
 open Complex Set ZetaWindow
 
+register_option hello094.fixedEMTail : Bool := {
+  defValue := false
+  descr := "Use the experimental kernel-checked fixed-point EM tail."
+}
+
+initialize registerTraceClass `hello094.emTail
+
 private meta def literalEnclosure (v : RNear) : Expr :=
   mkAppN (mkConst ``Native.Encl.mk) #[toExpr v.neg, natLitShared v.cn, natLitShared v.cd,
     natLitShared v.rn, natLitShared v.rd]
 
-private meta def tailApprox (tn td N M W : Nat) (t : Expr) : MetaM (Option CNamed) := do
+private meta def tailApprox (tn td N M W : Nat) (t : Expr) (fixed : Bool) : MetaM (Option CNamed) := do
   if M > EMTail.table.length then return none
-  let (x,y) := EMTail.projected tn td N M W
+  let (x,y) := if fixed then EMTail.fixedProjected tn td N M W else EMTail.projected tn td N M W
   let wrap (v : Native.Encl) : RNear :=
     { x := default, proof := default, neg := v.neg, cn := v.cn, cd := v.cd, rn := v.rn, rd := v.rd }
   let (re,im) := (wrap x, wrap y)
   let ex := literalEnclosure re
   let ey := literalEnclosure im
-  let mut pr := mkAppN (mkConst ``EMTail.checked)
+  let mut pr := mkAppN (mkConst (if fixed then ``EMTail.fixedChecked else ``EMTail.checked))
     #[natLitShared tn, natLitShared td, natLitShared N, natLitShared M, natLitShared W, ex, ey]
   for _ in [:3] do
     let .forallE _ goal _ _ ← whnf (← inferType pr) | throwError "invalid EM tail side condition"
@@ -44,11 +51,12 @@ private meta def rotateApprox (tn td W : Nat) (z : CNamed) : MetaM (Option RNear
 
 /-- Both the working precision and the truncation are proposals. The strict
     margin, phase error and every term of the finite sum are kernel checked. -/
-private meta def evidenceWithHead (tn td M N D : ℕ) (head : Option CNamed) :
+private meta def evidenceWithHeadAt (tn td M N D : ℕ) (head : Option CNamed) (fixed : Bool) :
     TacticM (CNamed × RNear) := do
   let t := sfracExpr false tn td
   let ht := mkApp2 (Expr.const ``Eq.refl [1]) (mkConst ``Real) t
-  let approx ← mkZetaApproxWithParts t ht tn td M N D head (← tailApprox tn td N M (D*1024) t)
+  let approx ← mkZetaApproxWithParts t ht tn td M N D head
+    (← tailApprox tn td N M (D*1024) t fixed)
   let z ← cnamedCheckpoint approx
   let v ← match ← rotateApprox tn td (D*1024) z with
     | some checked => pure checked
@@ -61,6 +69,10 @@ private meta def evidenceWithHead (tn td M N D : ℕ) (head : Option CNamed) :
   unless marginOK tn td M N B (data z.re) (data z.im) (data v) do
     throwError "strict endpoint margin failed at {tn}/{td}"
   return (z, v)
+
+private meta def evidenceWithHead (tn td M N D : ℕ) (head : Option CNamed) :
+    TacticM (CNamed × RNear) := do
+  evidenceWithHeadAt tn td M N D head (hello094.fixedEMTail.get (← getOptions))
 
 private meta def endpointEvidence (tn td M N D : ℕ) (band : Option (Nat × Nat))
     (cache : SharedBand.BandCache) : TacticM (CNamed × RNear) := do
