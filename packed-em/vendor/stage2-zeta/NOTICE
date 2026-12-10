@@ -1,0 +1,11 @@
+# Stage Two analytic dependencies
+
+This directory contains the Lean sources imported by the Stage Two endpoint and counting certificates. The numeric tables and upstream certificate batches are generated separately.
+
+| Modules | Upstream repository | Revision |
+| --- | --- | --- |
+| Zeta, Enclosure, Bernoulli, Fast | [smmercuri/zeta](https://github.com/smmercuri/zeta) | `4704234df2d97563936adcaf0b89e2f8955389f9` |
+| PrimeNumberTheoremAnd | [smmercuri/PrimeNumberTheoremAnd](https://github.com/smmercuri/PrimeNumberTheoremAnd) | `16a8986210e61636b13d58cec400e8c467441b70` |
+| Architect | [hanwenzhu/LeanArchitect](https://github.com/hanwenzhu/LeanArchitect) | `9f3bb53916b9d6fa05b7777389e1844f82b1c9a6` |
+
+The vendored sources include compatibility changes for the project's Lean 4.36.0 and frozen mathlib. The three upstream licenses accompany the source. Project-specific statements and generated evidence live under `Buthe/StageTwo`.

@@ -1,0 +1,69 @@
+name = "buthe"
+defaultTargets = ["PackedEM"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "stageTwoZeta"
+path = "vendor/stage2-zeta"
+
+[[lean_lib]]
+name = "PackedEM"
+roots = [
+  "BaselineW000001R00000769",
+  "Buthe",
+  "CheckedEMPage",
+  "CheckedW000001R00000769",
+  "FastArith",
+  "First448Rows",
+  "First768Rows",
+  "First776Rows",
+  "First792Rows",
+  "First800Rows",
+  "Grouped512",
+  "Hello094Data",
+  "Hello094Packets",
+  "Hello094Rows",
+  "Join464228_464356",
+  "Join464228_464484",
+  "Join464228_464740",
+  "Join464356_464484",
+  "Join464484_464612",
+  "Join464484_464740",
+  "Join464612_464740",
+  "PackedBand",
+  "PackedC1315311291740716542080319488N467",
+  "PackedC1470053796651389076442710016N515",
+  "PackedDot",
+  "PackedHeadTactic",
+  "PackedStageThree1155",
+  "PackedTable",
+  "PackedW000001R00000769",
+  "PackedW000001R00000793",
+  "PackedW000001R00000801",
+  "PackedW000001R00000809",
+  "PackedW000001R00000817",
+  "PlannedW000001R00000777",
+  "PlannedW000001R00000785",
+  "Prefix1155Count",
+  "Prefix1175",
+  "Prefix1175Count",
+  "Prefix1184",
+  "Prefix1184Count",
+  "Prefix1213Count",
+  "SameValues",
+  "Split000",
+  "Split001",
+  "Split002",
+  "Split003",
+  "Split004",
+  "Split005",
+  "Split006",
+  "Split007",
+  "UsePrefix1184",
+  "WindowTwoBand",
+]
+globs = ["PackedW000001R00000769"]
