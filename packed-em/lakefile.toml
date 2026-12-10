@@ -1,5 +1,5 @@
 name = "buthe"
-defaultTargets = ["PackedEM"]
+defaultTargets = ["PackedW000001R00000769"]
 
 [[require]]
 name = "mathlib"
@@ -11,10 +11,13 @@ name = "stageTwoZeta"
 path = "vendor/stage2-zeta"
 
 [[lean_lib]]
-name = "PackedEM"
-roots = [
+name = "PackedW000001R00000769"
+
+[[lean_lib]]
+name = "ProofModules"
+globs = [
   "BaselineW000001R00000769",
-  "Buthe",
+  "Buthe.+",
   "CheckedEMPage",
   "CheckedW000001R00000769",
   "FastArith",
@@ -24,9 +27,9 @@ roots = [
   "First792Rows",
   "First800Rows",
   "Grouped512",
-  "Hello094Data",
-  "Hello094Packets",
-  "Hello094Rows",
+  "Hello094Data.+",
+  "Hello094Packets.+",
+  "Hello094Rows.+",
   "Join464228_464356",
   "Join464228_464484",
   "Join464228_464740",
@@ -40,8 +43,7 @@ roots = [
   "PackedDot",
   "PackedHeadTactic",
   "PackedStageThree1155",
-  "PackedTable",
-  "PackedW000001R00000769",
+  "PackedTable.+",
   "PackedW000001R00000793",
   "PackedW000001R00000801",
   "PackedW000001R00000809",
@@ -64,6 +66,5 @@ roots = [
   "Split006",
   "Split007",
   "UsePrefix1184",
-  "WindowTwoBand",
+  "WindowTwoBand.+",
 ]
-globs = ["PackedW000001R00000769"]
