@@ -1,0 +1,15 @@
+name: 上传算法
+description: 公开分享阶段二 v4 的 Lean 算法和实测结果，提交后即可查看。
+body:
+  - type: textarea
+    id: algorithm
+    attributes:
+      label: 算法文件或链接
+      description: 把含 Lean 源码的 ZIP 拖到这里，也可以粘贴公开代码链接。若希望后续合并文件夹，可以从自己的 fork 提交 Pull Request。
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: 实测结果（选填）
+      description: 可填写秒/零点、测试窗口、进程数、CPU 和内存峰值。
