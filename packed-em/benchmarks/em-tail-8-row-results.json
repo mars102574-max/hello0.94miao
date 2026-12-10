@@ -1,0 +1,25 @@
+{
+  "lean": "Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "platform": "Windows 11",
+  "processor": "AMD Ryzen 7 7745HX",
+  "physical_cores": 8,
+  "logical_cpus": 16,
+  "proof_workers": 1,
+  "sample": "PackedW000001R00000769",
+  "rows": 8,
+  "scope": "warm shared coefficients; page compilation plus sequential leanchecker module replay",
+  "records": [
+    {"mode": "exact", "repeat": 1, "compile_s": 84.3223805, "replay_s": 129.5649376, "total_s": 213.8873181, "olean_bytes": 825432},
+    {"mode": "fixed", "repeat": 1, "compile_s": 101.4392909, "replay_s": 110.7457135, "total_s": 212.1850044, "olean_bytes": 830304},
+    {"mode": "fixed", "repeat": 2, "compile_s": 95.2097053, "replay_s": 80.1878313, "total_s": 175.3975366, "olean_bytes": 830304},
+    {"mode": "exact", "repeat": 2, "compile_s": 82.3055928, "replay_s": 73.1023925, "total_s": 155.4079853, "olean_bytes": 825432},
+    {"mode": "exact", "repeat": 3, "compile_s": 58.2387680, "replay_s": 77.8781817, "total_s": 136.1169497, "olean_bytes": 825432},
+    {"mode": "fixed", "repeat": 3, "compile_s": 106.2766143, "replay_s": 72.8106503, "total_s": 179.0872646, "olean_bytes": 830304}
+  ],
+  "median_total_s": {"exact": 155.4079853, "fixed": 179.0872646},
+  "seconds_per_zero_median": {"exact": 19.4259982, "fixed": 22.3859081},
+  "fixed_over_exact_throughput_ratio": 0.86777798,
+  "system_physical_memory_gib": 15.2,
+  "peak_process_tree_memory_measured": false,
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}
