@@ -1,0 +1,8 @@
+'AdjacentLower1175.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentUpper1184.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentLower1184.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentUpper1194.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindowStageTwo.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindowStageTwo.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindowStageTwo.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindowStageTwo.valid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,197 @@
+--- a/packed-em/Buthe/StageTwo/EMTail.lean
++++ b/packed-em/Buthe/StageTwo/EMTail.lean
+@@ -173,6 +173,133 @@
+   rw [plus_eq, plus_eq, divEq, half, sum, ← hs]
+   simp only [analytic, term, rising, mul_assoc, s]
+ 
++/-! ### Integer Horner evaluation
++
++Keep a common denominator without reducing the growing rational intermediate
++values. Two consecutive rising factors are multiplied as small integer pairs;
++the correction is accumulated backwards and normalized only at the boundary.
++The original evaluator is retained as an exact reference. -/
++
++namespace IntegerHorner
++
++private structure Fraction where
++  re : Int
++  im : Int
++  den : Nat
++
++private def Fraction.pair (a : Fraction) : Pair :=
++  ((a.re : ℚ) / a.den, (a.im : ℚ) / a.den)
++
++private def stepFactor (tn td k : Nat) : Int × Int :=
++  (((4*(k : Int)-1)*(4*k+1)*(td : Int)^2 - 4*(tn : Int)^2),
++   16*(k : Int)*td*tn)
++
++private def horner (tn td N k : Nat) : List Entry → Fraction
++  | [] => ⟨0, 0, 1⟩
++  | b :: bs =>
++    let c := b.value / (2*k).factorial
++    let h := stepFactor tn td k
++    let a := horner tn td N (k+1) bs
++    let q2 := (2*td*N)^2
++    ⟨c.num * (q2*a.den : Nat) + (c.den : Int) * (h.1*a.re-h.2*a.im),
++     (c.den : Int) * (h.1*a.im+h.2*a.re), c.den*q2*a.den⟩
++
++private theorem horner_den (tn td N k : Nat) (hd : 0 < td) (hN : 0 < N)
++    (bs : List Entry) : 0 < (horner tn td N k bs).den := by
++  induction bs generalizing k with
++  | nil => change 0 < 1; decide
++  | cons b bs ih =>
++    exact Nat.mul_pos (Nat.mul_pos (Rat.den_pos _) (by positivity)) (ih (k+1))
++
++private theorem stepFactor_eq (tn td N k : Nat) (hd : 0 < td) (hN : 0 < N)
++    (hk : 0 < k) :
++    let h := stepFactor tn td k
++    embed ((h.1 : ℚ)/(2*td*N)^2, (h.2 : ℚ)/(2*td*N)^2) =
++      embed (factor ((tn : ℚ)/td) N (2*k-1)) *
++        embed (factor ((tn : ℚ)/td) N (2*k)) := by
++  have htd : (td : ℝ) ≠ 0 := by positivity
++  have hn : (N : ℝ) ≠ 0 := by positivity
++  have index : ((2*k-1 : Nat) : ℝ) = 2*(k : ℝ)-1 := by
++    rw [Nat.cast_sub (by omega), Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
++  apply Complex.ext <;>
++    simp [stepFactor, embed, factor, Complex.mul_re, Complex.mul_im, index] <;>
++    field_simp <;> ring
++
++private theorem horner_step (tn td N k : Nat) (hd : 0 < td) (hN : 0 < N)
++    (b : Entry) (bs : List Entry) :
++    let c := b.value / (2*k).factorial
++    let h := stepFactor tn td k
++    embed (horner tn td N k (b :: bs)).pair = (c : ℂ) +
++      embed ((h.1 : ℚ)/(2*td*N)^2, (h.2 : ℚ)/(2*td*N)^2) *
++        embed (horner tn td N (k+1) bs).pair := by
++  have htd : (td : ℝ) ≠ 0 := by positivity
++  have hn : (N : ℝ) ≠ 0 := by positivity
++  have ha : ((horner tn td N (k+1) bs).den : ℝ) ≠ 0 := by
++    exact_mod_cast (horner_den tn td N (k+1) hd hN bs).ne'
++  have hc : (((b.value / (2*k).factorial).den : Nat) : ℝ) ≠ 0 := by positivity
++  dsimp only
++  rw [Rat.cast_def (b.value / (2*k).factorial)]
++  apply Complex.ext <;>
++    simp [horner, Fraction.pair, embed, Complex.mul_re, Complex.mul_im] <;>
++    field_simp
++
++private theorem horner_sound (tn td N : Nat) (hd : 0 < td) (hN : 0 < N)
++    (bs : List Entry) (k : Nat) (hk : 0 < k) (p : Pair) :
++    embed (sumFrom ((tn : ℚ)/td) N k p bs) =
++      embed p * embed (horner tn td N k bs).pair := by
++  induction bs generalizing k p with
++  | nil =>
++    apply Complex.ext <;> simp [sumFrom, horner, Fraction.pair, embed,
++      Complex.mul_re, Complex.mul_im]
++  | cons b bs ih =>
++    rw [sumFrom, plus_eq, scale_eq, ih (k+1) (by omega), times_eq, times_eq,
++      horner_step tn td N k hd hN b bs, stepFactor_eq tn td N k hd hN hk]
++    ring
++
++private def correction (tn td N : Nat) (a : Fraction) : Fraction :=
++  ⟨(td : Int)*a.re-2*(tn : Int)*a.im,
++   (td : Int)*a.im+2*(tn : Int)*a.re, 2*td*N*a.den⟩
++
++private theorem correction_eq (tn td N : Nat) (a : Fraction)
++    (hd : 0 < td) (hN : 0 < N) (ha : 0 < a.den) :
++    embed (correction tn td N a).pair =
++      embed (factor ((tn : ℚ)/td) N 0) * embed a.pair := by
++  have htd : (td : ℝ) ≠ 0 := by positivity
++  have hn : (N : ℝ) ≠ 0 := by positivity
++  have hden : (a.den : ℝ) ≠ 0 := by positivity
++  apply Complex.ext <;>
++    simp [correction, Fraction.pair, embed, factor, Complex.mul_re, Complex.mul_im] <;>
++    field_simp
++
++/-- Exact EM multiplier, using integer arithmetic inside the Horner loop. -/
++def value (tn td N M : Nat) : Pair :=
++  if td = 0 ∨ N = 0 then EMTail.value tn td N M else
++  let a := horner tn td N 1 (table.take M)
++  let d := td*td+4*(tn*tn)
++  let quotient : Pair :=
++    (-((2*N*(td*td) : Nat) : ℚ)/d, -((4*N*(tn*td) : Nat) : ℚ)/d)
++  plus (plus quotient (1/2,0)) (correction tn td N a).pair
++
++theorem value_eq (tn td N M : Nat) : value tn td N M = EMTail.value tn td N M := by
++  by_cases h : td = 0 ∨ N = 0
++  · simp [value, h]
++  have hd : 0 < td := Nat.pos_of_ne_zero (fun e => h (.inl e))
++  have hN : 0 < N := Nat.pos_of_ne_zero (fun e => h (.inr e))
++  have ha := horner_sound tn td N hd hN (table.take M) 1 (by decide)
++    (factor ((tn : ℚ)/td) N 0)
++  have eq : embed (value tn td N M) = embed (EMTail.value tn td N M) := by
++    simp only [value, h, ↓reduceIte, EMTail.value, plus_eq]
++    rw [correction_eq tn td N _ hd hN (horner_den tn td N 1 hd hN _), ← ha]
++  apply Prod.ext
++  · have h := congrArg Complex.re eq
++    dsimp only [embed] at h
++    exact_mod_cast h
++  · have h := congrArg Complex.im eq
++    dsimp only [embed] at h
++    exact_mod_cast h
++
++end IntegerHorner
++
+ private def asEncl (W : Nat) (r : ℚ) : Encl :=
+   (Fx.ofRat (decide (r.num < 0)) r.num.natAbs r.den (dyadic W)).toEncl (dyadic W)
+ 
+@@ -187,6 +314,15 @@
+ def projected (tn td N M W : Nat) : Encl × Encl :=
+   let v := value tn td N M
+   (asEncl W v.1, asEncl W v.2)
++
++/-- Same exact enclosure as `projected`, with one final normalization per component. -/
++def integerProjected (tn td N M W : Nat) : Encl × Encl :=
++  let v := IntegerHorner.value tn td N M
++  (asEncl W v.1, asEncl W v.2)
++
++theorem integerProjected_eq (tn td N M W : Nat) :
++    integerProjected tn td N M W = projected tn td N M W := by
++  simp only [integerProjected, projected, IntegerHorner.value_eq]
+ 
+ theorem checked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
+     (order : M ≤ table.length) (ok : projected tn td N M W = (x,y)) :
+@@ -198,4 +334,14 @@
+   rw [← value_eq tn td N M hn hd order]
+   exact ⟨asEncl_sound W _, asEncl_sound W _⟩
+ 
++theorem integerChecked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
++    (order : M ≤ table.length) (ok : integerProjected tn td N M W = (x,y)) :
++    let s := 1/2+I*(sfrac false tn td : ℝ)
++    Enclosure.Complex.IsNear (analytic s N M)
++      x.neg x.cn x.cd x.rn x.rd y.neg y.cn y.cd y.rn y.rd := by
++  exact checked tn td N M W x y hn hd order ((integerProjected_eq tn td N M W).symm.trans ok)
++
++#print axioms IntegerHorner.value_eq
++#print axioms integerChecked
++
+ end Buthe.StageTwo.HighEndpoint.EMTail
+--- a/packed-em/Buthe/StageTwo/HighEndpointTactic.lean
++++ b/packed-em/Buthe/StageTwo/HighEndpointTactic.lean
+@@ -9,19 +9,25 @@
+ open Lean Meta Elab Tactic BSN Enclosure
+ open Complex Set ZetaWindow
+ 
++register_option hello094.integerEMTail : Bool := {
++  defValue := true
++  descr := "Use the exact integer Horner EM tail; false selects the reference recurrence."
++}
++
+ private meta def literalEnclosure (v : RNear) : Expr :=
+   mkAppN (mkConst ``Native.Encl.mk) #[toExpr v.neg, natLitShared v.cn, natLitShared v.cd,
+     natLitShared v.rn, natLitShared v.rd]
+ 
+ private meta def tailApprox (tn td N M W : Nat) (t : Expr) : MetaM (Option CNamed) := do
+   if M > EMTail.table.length then return none
+-  let (x,y) := EMTail.projected tn td N M W
++  let integer := hello094.integerEMTail.get (← getOptions)
++  let (x,y) := if integer then EMTail.integerProjected tn td N M W else EMTail.projected tn td N M W
+   let wrap (v : Native.Encl) : RNear :=
+     { x := default, proof := default, neg := v.neg, cn := v.cn, cd := v.cd, rn := v.rn, rd := v.rd }
+   let (re,im) := (wrap x, wrap y)
+   let ex := literalEnclosure re
+   let ey := literalEnclosure im
+-  let mut pr := mkAppN (mkConst ``EMTail.checked)
++  let mut pr := mkAppN (mkConst (if integer then ``EMTail.integerChecked else ``EMTail.checked))
+     #[natLitShared tn, natLitShared td, natLitShared N, natLitShared M, natLitShared W, ex, ey]
+   for _ in [:3] do
+     let .forallE _ goal _ _ ← whnf (← inferType pr) | throwError "invalid EM tail side condition"

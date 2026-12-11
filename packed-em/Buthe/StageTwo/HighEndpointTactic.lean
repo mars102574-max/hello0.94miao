@@ -9,19 +9,25 @@ namespace Buthe.StageTwo.HighEndpoint
 open Lean Meta Elab Tactic BSN Enclosure
 open Complex Set ZetaWindow
 
+register_option hello094.pairedEMTail : Bool := {
+  defValue := false
+  descr := "Use the exact paired-factor EM tail; false selects the reference recurrence."
+}
+
 private meta def literalEnclosure (v : RNear) : Expr :=
   mkAppN (mkConst ``Native.Encl.mk) #[toExpr v.neg, natLitShared v.cn, natLitShared v.cd,
     natLitShared v.rn, natLitShared v.rd]
 
 private meta def tailApprox (tn td N M W : Nat) (t : Expr) : MetaM (Option CNamed) := do
   if M > EMTail.table.length then return none
-  let (x,y) := EMTail.projected tn td N M W
+  let paired := hello094.pairedEMTail.get (← getOptions)
+  let (x,y) := if paired then EMTail.pairedProjected tn td N M W else EMTail.projected tn td N M W
   let wrap (v : Native.Encl) : RNear :=
     { x := default, proof := default, neg := v.neg, cn := v.cn, cd := v.cd, rn := v.rn, rd := v.rd }
   let (re,im) := (wrap x, wrap y)
   let ex := literalEnclosure re
   let ey := literalEnclosure im
-  let mut pr := mkAppN (mkConst ``EMTail.checked)
+  let mut pr := mkAppN (mkConst (if paired then ``EMTail.pairedChecked else ``EMTail.checked))
     #[natLitShared tn, natLitShared td, natLitShared N, natLitShared M, natLitShared W, ex, ey]
   for _ in [:3] do
     let .forallE _ goal _ _ ← whnf (← inferType pr) | throwError "invalid EM tail side condition"

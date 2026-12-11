@@ -1,0 +1,183 @@
+{
+  "scope": "local project import closure for one frozen page, excluding installed vendor and Mathlib sources",
+  "modules": [
+    {
+      "module": "Buthe.Spec",
+      "source_bytes": 2465,
+      "olean_bytes": 79496
+    },
+    {
+      "module": "Buthe.StageTwo.BandCoefficients",
+      "source_bytes": 6562,
+      "olean_bytes": 407728
+    },
+    {
+      "module": "Buthe.StageTwo.BandHead",
+      "source_bytes": 7657,
+      "olean_bytes": 498872
+    },
+    {
+      "module": "Buthe.StageTwo.BandHeadTactic",
+      "source_bytes": 7105,
+      "olean_bytes": 844896
+    },
+    {
+      "module": "Buthe.StageTwo.BandPacket",
+      "source_bytes": 6442,
+      "olean_bytes": 431968
+    },
+    {
+      "module": "Buthe.StageTwo.BandReplay",
+      "source_bytes": 9439,
+      "olean_bytes": 581216
+    },
+    {
+      "module": "Buthe.StageTwo.BandTactic",
+      "source_bytes": 8438,
+      "olean_bytes": 1048640
+    },
+    {
+      "module": "Buthe.StageTwo.BandTrig",
+      "source_bytes": 2207,
+      "olean_bytes": 1259496
+    },
+    {
+      "module": "Buthe.StageTwo.Batch",
+      "source_bytes": 1292,
+      "olean_bytes": 14536
+    },
+    {
+      "module": "Buthe.StageTwo.BatchReplay",
+      "source_bytes": 4896,
+      "olean_bytes": 348264
+    },
+    {
+      "module": "Buthe.StageTwo.BracketChunks",
+      "source_bytes": 2141,
+      "olean_bytes": 87360
+    },
+    {
+      "module": "Buthe.StageTwo.Brackets",
+      "source_bytes": 2614,
+      "olean_bytes": 173424
+    },
+    {
+      "module": "Buthe.StageTwo.Counts",
+      "source_bytes": 3290,
+      "olean_bytes": 76760
+    },
+    {
+      "module": "Buthe.StageTwo.DirichletInterpolation",
+      "source_bytes": 12012,
+      "olean_bytes": 697720
+    },
+    {
+      "module": "Buthe.StageTwo.EMTail",
+      "source_bytes": 12202,
+      "olean_bytes": 1230272
+    },
+    {
+      "module": "Buthe.StageTwo.EndpointCertificate",
+      "source_bytes": 3276,
+      "olean_bytes": 555744
+    },
+    {
+      "module": "Buthe.StageTwo.EndpointPhase",
+      "source_bytes": 1580,
+      "olean_bytes": 108736
+    },
+    {
+      "module": "Buthe.StageTwo.HighEndpoint",
+      "source_bytes": 8394,
+      "olean_bytes": 782704
+    },
+    {
+      "module": "Buthe.StageTwo.HighEndpointTactic",
+      "source_bytes": 11270,
+      "olean_bytes": 1264576
+    },
+    {
+      "module": "Buthe.StageTwo.Multiplicity",
+      "source_bytes": 5378,
+      "olean_bytes": 239456
+    },
+    {
+      "module": "Buthe.StageTwo.Ordinate",
+      "source_bytes": 2988,
+      "olean_bytes": 89480
+    },
+    {
+      "module": "Buthe.StageTwo.PackedCoordinates",
+      "source_bytes": 3632,
+      "olean_bytes": 252848
+    },
+    {
+      "module": "Buthe.StageTwo.SharedBand",
+      "source_bytes": 5404,
+      "olean_bytes": 382512
+    },
+    {
+      "module": "Buthe.StageTwo.WindowCertificate",
+      "source_bytes": 9502,
+      "olean_bytes": 558208
+    },
+    {
+      "module": "Buthe.StageTwo.ZetaWindow",
+      "source_bytes": 15402,
+      "olean_bytes": 438344
+    },
+    {
+      "module": "FastArith",
+      "source_bytes": 14170,
+      "olean_bytes": 2194272
+    },
+    {
+      "module": "Hello094Packets.B1315311291740716542080319488.N467",
+      "source_bytes": 257707,
+      "olean_bytes": 37759568
+    },
+    {
+      "module": "Hello094Packets.B1470053796651389076442710016.N515",
+      "source_bytes": 266941,
+      "olean_bytes": 39730680
+    },
+    {
+      "module": "PackedBand",
+      "source_bytes": 15924,
+      "olean_bytes": 979560
+    },
+    {
+      "module": "PackedC1315311291740716542080319488N467",
+      "source_bytes": 769,
+      "olean_bytes": 6789624
+    },
+    {
+      "module": "PackedC1470053796651389076442710016N515",
+      "source_bytes": 769,
+      "olean_bytes": 7037264
+    },
+    {
+      "module": "PackedDot",
+      "source_bytes": 13014,
+      "olean_bytes": 740616
+    },
+    {
+      "module": "PackedHeadTactic",
+      "source_bytes": 6267,
+      "olean_bytes": 1074560
+    },
+    {
+      "module": "PackedTable.W000001.P0000",
+      "source_bytes": 206385,
+      "olean_bytes": 347496
+    },
+    {
+      "module": "PackedW000001R00000769",
+      "source_bytes": 1321,
+      "olean_bytes": 825568
+    }
+  ],
+  "source_bytes": 938855,
+  "olean_bytes": 109932464,
+  "missing_olean": []
+}

@@ -1,0 +1,3 @@
+'Buthe.StageTwo.FastStage2.cosSin128_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buthe.StageTwo.FastStage2.deltaRotate128_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buthe.StageTwo.FastStage2.kronNat_eq_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
