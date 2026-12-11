@@ -1,0 +1,1307 @@
+[
+  {
+    "module": "Buthe.StageTwo.DirichletInterpolation",
+    "phase": "compile",
+    "wall_s": 11.205764699998326,
+    "sampled_peak_tree_rss_bytes": 2231558144,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\DirichletInterpolation.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\DirichletInterpolation.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.SharedBand",
+    "phase": "compile",
+    "wall_s": 10.741837300000043,
+    "sampled_peak_tree_rss_bytes": 2213621760,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.671875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\SharedBand.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\SharedBand.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandCoefficients",
+    "phase": "compile",
+    "wall_s": 10.262658999999985,
+    "sampled_peak_tree_rss_bytes": 2210500608,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.203125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandCoefficients.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandCoefficients.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandTrig",
+    "phase": "compile",
+    "wall_s": 43.42411969999921,
+    "sampled_peak_tree_rss_bytes": 2832162816,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 43.25,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandTrig.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandTrig.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandReplay",
+    "phase": "compile",
+    "wall_s": 11.751059300000634,
+    "sampled_peak_tree_rss_bytes": 2240368640,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.640625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandReplay.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandReplay.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandPacket",
+    "phase": "compile",
+    "wall_s": 10.335603500001525,
+    "sampled_peak_tree_rss_bytes": 2215837696,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.25,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandPacket.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandPacket.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandTactic",
+    "phase": "compile",
+    "wall_s": 10.122683199999301,
+    "sampled_peak_tree_rss_bytes": 2225700864,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.046875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandTactic.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandTactic.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandHead",
+    "phase": "compile",
+    "wall_s": 10.089606400000775,
+    "sampled_peak_tree_rss_bytes": 2222080000,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.03125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandHead.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandHead.lean"
+    ]
+  },
+  {
+    "module": "Hello094Packets.B1470053796651389076442710016.N515",
+    "phase": "compile",
+    "wall_s": 50.68231370000103,
+    "sampled_peak_tree_rss_bytes": 2978639872,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 50.421875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Hello094Packets\\B1470053796651389076442710016\\N515.olean",
+      "<REPO>\\packed-em\\Hello094Packets\\B1470053796651389076442710016\\N515.lean"
+    ]
+  },
+  {
+    "module": "FastArith",
+    "phase": "compile",
+    "wall_s": 25.31795090000014,
+    "sampled_peak_tree_rss_bytes": 2822545408,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 25.21875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\FastArith.olean",
+      "<REPO>\\packed-em\\FastArith.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.HighEndpoint",
+    "phase": "compile",
+    "wall_s": 11.137709399999949,
+    "sampled_peak_tree_rss_bytes": 2233794560,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.09375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\HighEndpoint.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\HighEndpoint.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EMTail",
+    "phase": "compile",
+    "wall_s": 10.850986100000227,
+    "sampled_peak_tree_rss_bytes": 2250854400,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.796875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\EMTail.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\EMTail.lean"
+    ]
+  },
+  {
+    "module": "Buthe.Spec",
+    "phase": "compile",
+    "wall_s": 7.040377700001045,
+    "sampled_peak_tree_rss_bytes": 1025204224,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 6.90625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\Spec.olean",
+      "<REPO>\\packed-em\\Buthe\\Spec.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Multiplicity",
+    "phase": "compile",
+    "wall_s": 0.6592313999990438,
+    "sampled_peak_tree_rss_bytes": 273780736,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.609375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\Multiplicity.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\Multiplicity.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Brackets",
+    "phase": "compile",
+    "wall_s": 0.6007138000004488,
+    "sampled_peak_tree_rss_bytes": 279851008,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.515625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\Brackets.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\Brackets.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.ZetaWindow",
+    "phase": "compile",
+    "wall_s": 9.312845400001606,
+    "sampled_peak_tree_rss_bytes": 2011541504,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.171875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\ZetaWindow.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\ZetaWindow.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EndpointCertificate",
+    "phase": "compile",
+    "wall_s": 9.552014000000781,
+    "sampled_peak_tree_rss_bytes": 2215673856,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.46875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\EndpointCertificate.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\EndpointCertificate.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BatchReplay",
+    "phase": "compile",
+    "wall_s": 9.775965200000428,
+    "sampled_peak_tree_rss_bytes": 2221162496,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.6875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BatchReplay.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BatchReplay.lean"
+    ]
+  },
+  {
+    "module": "PackedDot",
+    "phase": "compile",
+    "wall_s": 10.479666799999904,
+    "sampled_peak_tree_rss_bytes": 2262343680,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.390625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedDot.olean",
+      "<REPO>\\packed-em\\PackedDot.lean"
+    ]
+  },
+  {
+    "module": "PackedBand",
+    "phase": "compile",
+    "wall_s": 11.424618299999565,
+    "sampled_peak_tree_rss_bytes": 2253426688,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.34375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedBand.olean",
+      "<REPO>\\packed-em\\PackedBand.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandHeadTactic",
+    "phase": "compile",
+    "wall_s": 9.663726200000383,
+    "sampled_peak_tree_rss_bytes": 2220437504,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.59375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BandHeadTactic.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BandHeadTactic.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EndpointPhase",
+    "phase": "compile",
+    "wall_s": 9.327628099999856,
+    "sampled_peak_tree_rss_bytes": 2193866752,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.25,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\EndpointPhase.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\EndpointPhase.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.HighEndpointTactic",
+    "phase": "compile",
+    "wall_s": 10.615712799999528,
+    "sampled_peak_tree_rss_bytes": 2245758976,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.515625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\HighEndpointTactic.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\HighEndpointTactic.lean"
+    ]
+  },
+  {
+    "module": "PackedHeadTactic",
+    "phase": "compile",
+    "wall_s": 10.0272389999991,
+    "sampled_peak_tree_rss_bytes": 2238844928,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.953125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedHeadTactic.olean",
+      "<REPO>\\packed-em\\PackedHeadTactic.lean"
+    ]
+  },
+  {
+    "module": "PackedC1470053796651389076442710016N515",
+    "phase": "compile",
+    "wall_s": 20.015994900000806,
+    "sampled_peak_tree_rss_bytes": 3339665408,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 19.890625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedC1470053796651389076442710016N515.olean",
+      "<REPO>\\packed-em\\PackedC1470053796651389076442710016N515.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Counts",
+    "phase": "compile",
+    "wall_s": 0.6672876000011456,
+    "sampled_peak_tree_rss_bytes": 272191488,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.59375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\Counts.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\Counts.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Ordinate",
+    "phase": "compile",
+    "wall_s": 0.6644011000007595,
+    "sampled_peak_tree_rss_bytes": 270319616,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.59375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\Ordinate.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\Ordinate.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Batch",
+    "phase": "compile",
+    "wall_s": 0.5412565999995422,
+    "sampled_peak_tree_rss_bytes": 250621952,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.46875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\Batch.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\Batch.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.WindowCertificate",
+    "phase": "compile",
+    "wall_s": 0.7798774000002595,
+    "sampled_peak_tree_rss_bytes": 302551040,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.671875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\WindowCertificate.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\WindowCertificate.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BracketChunks",
+    "phase": "compile",
+    "wall_s": 0.6631827000001067,
+    "sampled_peak_tree_rss_bytes": 265383936,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.59375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\BracketChunks.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\BracketChunks.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.PackedCoordinates",
+    "phase": "compile",
+    "wall_s": 0.7787661000002117,
+    "sampled_peak_tree_rss_bytes": 286629888,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 0.6875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\PackedCoordinates.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\PackedCoordinates.lean"
+    ]
+  },
+  {
+    "module": "PackedTable.W000001.P0000",
+    "phase": "compile",
+    "wall_s": 1.4259432999988348,
+    "sampled_peak_tree_rss_bytes": 368984064,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 1.359375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedTable\\W000001\\P0000.olean",
+      "<REPO>\\packed-em\\PackedTable\\W000001\\P0000.lean"
+    ]
+  },
+  {
+    "module": "PackedW000001R00000793",
+    "phase": "compile",
+    "wall_s": 45.75029910000012,
+    "sampled_peak_tree_rss_bytes": 2891296768,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 45.421875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedW000001R00000793.olean",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\PackedW000001R00000793.lean"
+    ]
+  },
+  {
+    "module": "AdjacentRows801",
+    "phase": "compile",
+    "wall_s": 62.43030100000033,
+    "sampled_peak_tree_rss_bytes": 2890690560,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 62.109375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentRows801.olean",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentRows801.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.SliceCertificate",
+    "phase": "compile",
+    "wall_s": 9.63402330000099,
+    "sampled_peak_tree_rss_bytes": 1980522496,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.484375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\SliceCertificate.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\SliceCertificate.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.GramBoundary",
+    "phase": "compile",
+    "wall_s": 11.036681399998997,
+    "sampled_peak_tree_rss_bytes": 2245902336,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 10.671875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\GramBoundary.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\GramBoundary.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.GramCount",
+    "phase": "compile",
+    "wall_s": 9.701560199999221,
+    "sampled_peak_tree_rss_bytes": 2229075968,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.609375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\GramCount.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\GramCount.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.PrefixCount",
+    "phase": "compile",
+    "wall_s": 9.254549900000711,
+    "sampled_peak_tree_rss_bytes": 2219376640,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.15625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\PrefixCount.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\PrefixCount.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.CountIntervals",
+    "phase": "compile",
+    "wall_s": 9.691694400000415,
+    "sampled_peak_tree_rss_bytes": 2244005888,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 9.578125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\CountIntervals.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\CountIntervals.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.WindowTuring",
+    "phase": "compile",
+    "wall_s": 15.590046299999813,
+    "sampled_peak_tree_rss_bytes": 2267332608,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.390625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\Buthe\\StageTwo\\WindowTuring.olean",
+      "<REPO>\\packed-em\\Buthe\\StageTwo\\WindowTuring.lean"
+    ]
+  },
+  {
+    "module": "AdjacentLower1175",
+    "phase": "compile",
+    "wall_s": 31.053790599999047,
+    "sampled_peak_tree_rss_bytes": 2735431680,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 30.90625,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentLower1175.olean",
+      "<REPO>\\packed-em\\AdjacentLower1175.lean"
+    ]
+  },
+  {
+    "module": "AdjacentUpper1184",
+    "phase": "compile",
+    "wall_s": 34.54239210000014,
+    "sampled_peak_tree_rss_bytes": 2776911872,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 34.53125,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentUpper1184.olean",
+      "<REPO>\\packed-em\\AdjacentUpper1184.lean"
+    ]
+  },
+  {
+    "module": "AdjacentLower1184",
+    "phase": "compile",
+    "wall_s": 32.209491499999785,
+    "sampled_peak_tree_rss_bytes": 2773843968,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 32.046875,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentLower1184.olean",
+      "<REPO>\\packed-em\\AdjacentLower1184.lean"
+    ]
+  },
+  {
+    "module": "AdjacentUpper1194",
+    "phase": "compile",
+    "wall_s": 35.475608400000056,
+    "sampled_peak_tree_rss_bytes": 2737094656,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 35.34375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentUpper1194.olean",
+      "<REPO>\\packed-em\\AdjacentUpper1194.lean"
+    ]
+  },
+  {
+    "module": "AdjacentWindowStageTwo",
+    "phase": "compile",
+    "wall_s": 11.595508999998856,
+    "sampled_peak_tree_rss_bytes": 2276614144,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.4375,
+    "command": [
+      "<LEAN_BIN>\\lean.exe",
+      "-j1",
+      "--root=<REPO>\\packed-em",
+      "-o",
+      "<REPO>\\packed-em\\.lake\\adjacent-window-validation\\20261211-161600-822948\\artifacts\\AdjacentWindowStageTwo.olean",
+      "<REPO>\\packed-em\\AdjacentWindowStageTwo.lean"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.DirichletInterpolation",
+    "phase": "replay",
+    "wall_s": 18.447512200000347,
+    "sampled_peak_tree_rss_bytes": 1785151488,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 17.828125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.DirichletInterpolation"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.SharedBand",
+    "phase": "replay",
+    "wall_s": 18.6244499000004,
+    "sampled_peak_tree_rss_bytes": 1784410112,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 18.53125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.SharedBand"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandCoefficients",
+    "phase": "replay",
+    "wall_s": 18.944194800000332,
+    "sampled_peak_tree_rss_bytes": 1782394880,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 18.796875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandCoefficients"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandTrig",
+    "phase": "replay",
+    "wall_s": 53.20842369999991,
+    "sampled_peak_tree_rss_bytes": 2327134208,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 52.84375,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandTrig"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandReplay",
+    "phase": "replay",
+    "wall_s": 15.49751710000055,
+    "sampled_peak_tree_rss_bytes": 1783209984,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.28125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandReplay"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandPacket",
+    "phase": "replay",
+    "wall_s": 15.23629500000061,
+    "sampled_peak_tree_rss_bytes": 1784803328,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandPacket"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandTactic",
+    "phase": "replay",
+    "wall_s": 14.71107640000082,
+    "sampled_peak_tree_rss_bytes": 1784373248,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandTactic"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandHead",
+    "phase": "replay",
+    "wall_s": 15.179263800000626,
+    "sampled_peak_tree_rss_bytes": 1783734272,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.0625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandHead"
+    ]
+  },
+  {
+    "module": "Hello094Packets.B1470053796651389076442710016.N515",
+    "phase": "replay",
+    "wall_s": 45.23302589999912,
+    "sampled_peak_tree_rss_bytes": 2223316992,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 45.0,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Hello094Packets.B1470053796651389076442710016.N515"
+    ]
+  },
+  {
+    "module": "FastArith",
+    "phase": "replay",
+    "wall_s": 24.33344229999966,
+    "sampled_peak_tree_rss_bytes": 2313424896,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 24.125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "FastArith"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.HighEndpoint",
+    "phase": "replay",
+    "wall_s": 15.183712100000776,
+    "sampled_peak_tree_rss_bytes": 1783394304,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.HighEndpoint"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EMTail",
+    "phase": "replay",
+    "wall_s": 14.902450099998532,
+    "sampled_peak_tree_rss_bytes": 1783582720,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.796875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.EMTail"
+    ]
+  },
+  {
+    "module": "Buthe.Spec",
+    "phase": "replay",
+    "wall_s": 14.462776700000177,
+    "sampled_peak_tree_rss_bytes": 1482797056,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.3125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.Spec"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Multiplicity",
+    "phase": "replay",
+    "wall_s": 11.566108200000599,
+    "sampled_peak_tree_rss_bytes": 258494464,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.40625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.Multiplicity"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Brackets",
+    "phase": "replay",
+    "wall_s": 11.802276399999755,
+    "sampled_peak_tree_rss_bytes": 257740800,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 11.65625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.Brackets"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.ZetaWindow",
+    "phase": "replay",
+    "wall_s": 14.551130299998476,
+    "sampled_peak_tree_rss_bytes": 1621258240,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.421875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.ZetaWindow"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EndpointCertificate",
+    "phase": "replay",
+    "wall_s": 15.097787299999254,
+    "sampled_peak_tree_rss_bytes": 1786720256,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.0,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.EndpointCertificate"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BatchReplay",
+    "phase": "replay",
+    "wall_s": 15.32799949999935,
+    "sampled_peak_tree_rss_bytes": 1789100032,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.296875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BatchReplay"
+    ]
+  },
+  {
+    "module": "PackedDot",
+    "phase": "replay",
+    "wall_s": 15.297833399999945,
+    "sampled_peak_tree_rss_bytes": 1794666496,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.25,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedDot"
+    ]
+  },
+  {
+    "module": "PackedBand",
+    "phase": "replay",
+    "wall_s": 15.607000299998617,
+    "sampled_peak_tree_rss_bytes": 1794293760,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.421875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedBand"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BandHeadTactic",
+    "phase": "replay",
+    "wall_s": 15.9896090000002,
+    "sampled_peak_tree_rss_bytes": 1785413632,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.84375,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BandHeadTactic"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.EndpointPhase",
+    "phase": "replay",
+    "wall_s": 15.221599200000128,
+    "sampled_peak_tree_rss_bytes": 1778782208,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.15625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.EndpointPhase"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.HighEndpointTactic",
+    "phase": "replay",
+    "wall_s": 15.593498400001408,
+    "sampled_peak_tree_rss_bytes": 1788973056,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.546875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.HighEndpointTactic"
+    ]
+  },
+  {
+    "module": "PackedHeadTactic",
+    "phase": "replay",
+    "wall_s": 19.927447699999902,
+    "sampled_peak_tree_rss_bytes": 1789964288,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 19.671875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedHeadTactic"
+    ]
+  },
+  {
+    "module": "PackedC1470053796651389076442710016N515",
+    "phase": "replay",
+    "wall_s": 25.574660799999037,
+    "sampled_peak_tree_rss_bytes": 2910834688,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 25.375,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedC1470053796651389076442710016N515"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Counts",
+    "phase": "replay",
+    "wall_s": 15.696545900000274,
+    "sampled_peak_tree_rss_bytes": 225546240,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.578125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.Counts"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Ordinate",
+    "phase": "replay",
+    "wall_s": 15.174847000000227,
+    "sampled_peak_tree_rss_bytes": 257458176,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.015625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.Ordinate"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.Batch",
+    "phase": "replay",
+    "wall_s": 15.079299600000013,
+    "sampled_peak_tree_rss_bytes": 257503232,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.953125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.Batch"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.WindowCertificate",
+    "phase": "replay",
+    "wall_s": 15.80463779999991,
+    "sampled_peak_tree_rss_bytes": 258465792,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.640625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.WindowCertificate"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.BracketChunks",
+    "phase": "replay",
+    "wall_s": 14.645393900000272,
+    "sampled_peak_tree_rss_bytes": 247373824,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.34375,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.BracketChunks"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.PackedCoordinates",
+    "phase": "replay",
+    "wall_s": 15.41932430000088,
+    "sampled_peak_tree_rss_bytes": 260603904,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 15.15625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.PackedCoordinates"
+    ]
+  },
+  {
+    "module": "PackedTable.W000001.P0000",
+    "phase": "replay",
+    "wall_s": 13.356876699999702,
+    "sampled_peak_tree_rss_bytes": 330457088,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 13.1875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedTable.W000001.P0000"
+    ]
+  },
+  {
+    "module": "PackedW000001R00000793",
+    "phase": "replay",
+    "wall_s": 52.63569809999899,
+    "sampled_peak_tree_rss_bytes": 2469728256,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 52.28125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "PackedW000001R00000793"
+    ]
+  },
+  {
+    "module": "AdjacentRows801",
+    "phase": "replay",
+    "wall_s": 53.62226929999997,
+    "sampled_peak_tree_rss_bytes": 2470146048,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 53.375,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentRows801"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.SliceCertificate",
+    "phase": "replay",
+    "wall_s": 14.98026949999985,
+    "sampled_peak_tree_rss_bytes": 1617231872,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 14.875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.SliceCertificate"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.GramBoundary",
+    "phase": "replay",
+    "wall_s": 16.693233699999837,
+    "sampled_peak_tree_rss_bytes": 1806614528,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 16.390625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.GramBoundary"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.GramCount",
+    "phase": "replay",
+    "wall_s": 16.660124299998643,
+    "sampled_peak_tree_rss_bytes": 1803493376,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 16.5625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.GramCount"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.PrefixCount",
+    "phase": "replay",
+    "wall_s": 17.958779500000674,
+    "sampled_peak_tree_rss_bytes": 1802399744,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 17.8125,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.PrefixCount"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.CountIntervals",
+    "phase": "replay",
+    "wall_s": 19.517181500001243,
+    "sampled_peak_tree_rss_bytes": 1801236480,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 19.265625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.CountIntervals"
+    ]
+  },
+  {
+    "module": "Buthe.StageTwo.WindowTuring",
+    "phase": "replay",
+    "wall_s": 18.55815419999999,
+    "sampled_peak_tree_rss_bytes": 1808728064,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 18.265625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "Buthe.StageTwo.WindowTuring"
+    ]
+  },
+  {
+    "module": "AdjacentLower1175",
+    "phase": "replay",
+    "wall_s": 23.241941500000394,
+    "sampled_peak_tree_rss_bytes": 1831297024,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 22.90625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentLower1175"
+    ]
+  },
+  {
+    "module": "AdjacentUpper1184",
+    "phase": "replay",
+    "wall_s": 25.879962299999534,
+    "sampled_peak_tree_rss_bytes": 1833717760,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 25.40625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentUpper1184"
+    ]
+  },
+  {
+    "module": "AdjacentLower1184",
+    "phase": "replay",
+    "wall_s": 40.98701450000044,
+    "sampled_peak_tree_rss_bytes": 1831849984,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 30.46875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentLower1184"
+    ]
+  },
+  {
+    "module": "AdjacentUpper1194",
+    "phase": "replay",
+    "wall_s": 28.095690199999808,
+    "sampled_peak_tree_rss_bytes": 1831165952,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 27.390625,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentUpper1194"
+    ]
+  },
+  {
+    "module": "AdjacentWindowStageTwo",
+    "phase": "replay",
+    "wall_s": 24.143535400000474,
+    "sampled_peak_tree_rss_bytes": 1848385536,
+    "sampled_peak_process_count": 1,
+    "sampled_cpu_s": 23.671875,
+    "command": [
+      "<LEAN_BIN>\\leanchecker.exe",
+      "-v",
+      "AdjacentWindowStageTwo"
+    ]
+  }
+]

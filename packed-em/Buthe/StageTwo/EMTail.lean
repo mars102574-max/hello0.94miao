@@ -173,6 +173,60 @@ theorem value_eq (tn td N M : Nat) (hn : 0 < tn) (hd : 0 < td) (order : M ≤ ta
   rw [plus_eq, plus_eq, divEq, half, sum, ← hs]
   simp only [analytic, term, rising, mul_assoc, s]
 
+/-! ### Paired rising factors
+
+Combine two adjacent factors before multiplying the growing rising product.
+The three rational constants are shared across the whole correction.
+This keeps rational normalization, while halving the large complex products. -/
+
+namespace Paired
+
+private def pairFactor (inv2 offset slope : Rat) (k : Nat) : Pair :=
+  (4*(k : Rat)^2*inv2-offset, (k : Rat)*slope)
+
+private theorem pairFactor_eq (t : Rat) (N k : Nat) (hk : 0 < k) :
+    pairFactor (1/(N : Rat)^2) ((1/4+t^2)/(N : Rat)^2)
+      (4*t/(N : Rat)^2) k =
+      times (factor t N (2*k-1)) (factor t N (2*k)) := by
+  have index : ((2*k-1 : Nat) : Rat) = 2*(k : Rat)-1 := by
+    rw [Nat.cast_sub (by omega), Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+  apply Prod.ext <;> simp [pairFactor, times, factor, index, div_eq_mul_inv] <;> ring
+
+private theorem times_assoc (a b c : Pair) :
+    times (times a b) c = times a (times b c) := by
+  apply Prod.ext <;> simp only [times] <;> ring
+
+private def sumFrom (inv2 offset slope : Rat) (k : Nat) (p : Pair) : List Entry → Pair
+  | [] => (0,0)
+  | b :: bs =>
+    let next := times p (pairFactor inv2 offset slope k)
+    plus (scale (b.value / (2*k).factorial) p) (sumFrom inv2 offset slope (k+1) next bs)
+
+private theorem sumFrom_eq (t : Rat) (N k : Nat) (p : Pair) (bs : List Entry) (hk : 0 < k) :
+    sumFrom (1/(N : Rat)^2) ((1/4+t^2)/(N : Rat)^2) (4*t/(N : Rat)^2) k p bs =
+      EMTail.sumFrom t N k p bs := by
+  induction bs generalizing k p with
+  | nil => rfl
+  | cons b bs ih =>
+    simp only [sumFrom, EMTail.sumFrom]
+    rw [ih (k+1) _ (by omega), pairFactor_eq t N k hk, times_assoc]
+
+/-- Exact EM multiplier with one complex product per pair of rising factors. -/
+def value (tn td N M : Nat) : Pair :=
+  let t : Rat := (tn : Rat)/td
+  let inv2 := 1/(N : Rat)^2
+  let d := td*td+4*(tn*tn)
+  let quotient : Pair :=
+    (-((2*N*(td*td) : Nat) : Rat)/d, -((4*N*(tn*td) : Nat) : Rat)/d)
+  plus (plus quotient (1/2,0))
+    (sumFrom inv2 ((1/4+t^2)*inv2) (4*t*inv2) 1 (factor t N 0) (table.take M))
+
+theorem value_eq (tn td N M : Nat) : value tn td N M = EMTail.value tn td N M := by
+  simp only [value, EMTail.value, mul_one_div]
+  rw [sumFrom_eq ((tn : Rat)/td) N 1 _ _ (by decide)]
+
+end Paired
+
 private def asEncl (W : Nat) (r : ℚ) : Encl :=
   (Fx.ofRat (decide (r.num < 0)) r.num.natAbs r.den (dyadic W)).toEncl (dyadic W)
 
@@ -188,6 +242,15 @@ def projected (tn td N M W : Nat) : Encl × Encl :=
   let v := value tn td N M
   (asEncl W v.1, asEncl W v.2)
 
+/-- Same exact enclosure as `projected`, evaluated with paired rising factors. -/
+def pairedProjected (tn td N M W : Nat) : Encl × Encl :=
+  let v := Paired.value tn td N M
+  (asEncl W v.1, asEncl W v.2)
+
+theorem pairedProjected_eq (tn td N M W : Nat) :
+    pairedProjected tn td N M W = projected tn td N M W := by
+  simp only [pairedProjected, projected, Paired.value_eq]
+
 theorem checked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
     (order : M ≤ table.length) (ok : projected tn td N M W = (x,y)) :
     let s := 1/2+I*(sfrac false tn td : ℝ)
@@ -197,5 +260,15 @@ theorem checked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
   dsimp only
   rw [← value_eq tn td N M hn hd order]
   exact ⟨asEncl_sound W _, asEncl_sound W _⟩
+
+theorem pairedChecked (tn td N M W : Nat) (x y : Encl) (hn : 0 < tn) (hd : 0 < td)
+    (order : M ≤ table.length) (ok : pairedProjected tn td N M W = (x,y)) :
+    let s := 1/2+I*(sfrac false tn td : ℝ)
+    Enclosure.Complex.IsNear (analytic s N M)
+      x.neg x.cn x.cd x.rn x.rd y.neg y.cn y.cd y.rn y.rd := by
+  exact checked tn td N M W x y hn hd order ((pairedProjected_eq tn td N M W).symm.trans ok)
+
+#print axioms Paired.value_eq
+#print axioms pairedChecked
 
 end Buthe.StageTwo.HighEndpoint.EMTail

@@ -1,0 +1,154 @@
+[
+  {
+    "mode": "reference",
+    "repeat": 1,
+    "rows": 8,
+    "compile": {
+      "wall_s": 99.11551589999999,
+      "sampled_peak_tree_rss_bytes": 3347046400,
+      "sampled_cpu_s": 83.453125,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchReference0.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchReference0.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 90.4807121,
+      "sampled_peak_tree_rss_bytes": 2941071360,
+      "sampled_cpu_s": 76.40625,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchReference0"
+      ]
+    },
+    "total_s": 189.596228,
+    "seconds_per_zero": 23.6995285,
+    "source_bytes": 1363,
+    "olean_bytes": 825432,
+    "source_sha256": "3d291a7539db3ddd5f7a01fe5e0ec00b1435ea22a9c9109edb9081971c2434bf",
+    "olean_sha256": "5b847d665c1b35641ce11fd184e423b8e8e74dc1a516bfe2ee92f663f16936b9"
+  },
+  {
+    "mode": "paired",
+    "repeat": 1,
+    "rows": 8,
+    "compile": {
+      "wall_s": 66.74933399999998,
+      "sampled_peak_tree_rss_bytes": 3360841728,
+      "sampled_cpu_s": 63.625,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchPaired0.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchPaired0.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 73.779179,
+      "sampled_peak_tree_rss_bytes": 2941702144,
+      "sampled_cpu_s": 71.921875,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchPaired0"
+      ]
+    },
+    "total_s": 140.52851299999998,
+    "seconds_per_zero": 17.566064124999997,
+    "source_bytes": 1356,
+    "olean_bytes": 825480,
+    "source_sha256": "2289ae5ed96f257a44977e5944bbccf3dd846e2eb13e89ab178beef86fba1f74",
+    "olean_sha256": "fe245cc9abca376751e049d4db4b608977280ab5d060b51541dbb60901220c80"
+  },
+  {
+    "mode": "paired",
+    "repeat": 2,
+    "rows": 8,
+    "compile": {
+      "wall_s": 66.58308770000008,
+      "sampled_peak_tree_rss_bytes": 3360231424,
+      "sampled_cpu_s": 64.96875,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchPaired1.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchPaired1.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 66.9768798,
+      "sampled_peak_tree_rss_bytes": 2941804544,
+      "sampled_cpu_s": 64.6875,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchPaired1"
+      ]
+    },
+    "total_s": 133.55996750000008,
+    "seconds_per_zero": 16.69499593750001,
+    "source_bytes": 1356,
+    "olean_bytes": 825480,
+    "source_sha256": "5b3268af53c31748ecb090ea8cf958037c40f12974bbf199ed0c7ef4698cca4f",
+    "olean_sha256": "16bd23c722a98b3c9b97c934bca409b16ce6ec1e450c73e7d38d4526cc3e23d9"
+  },
+  {
+    "mode": "reference",
+    "repeat": 2,
+    "rows": 8,
+    "compile": {
+      "wall_s": 62.14365889999999,
+      "sampled_peak_tree_rss_bytes": 3360886784,
+      "sampled_cpu_s": 60.375,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchReference1.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-133205-178343\\EMPairedBenchReference1.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 68.12897869999995,
+      "sampled_peak_tree_rss_bytes": 2941231104,
+      "sampled_cpu_s": 66.125,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchReference1"
+      ]
+    },
+    "total_s": 130.27263759999994,
+    "seconds_per_zero": 16.284079699999992,
+    "source_bytes": 1363,
+    "olean_bytes": 825432,
+    "source_sha256": "9c247f7594f7394772e560ad42d174555e395f455d6b796de3f333405092267c",
+    "olean_sha256": "016fef99c7f65ca00f9963b2e18577727f448ef45eb7ae8e1f845f56d72e15e2"
+  }
+]

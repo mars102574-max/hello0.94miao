@@ -1,0 +1,78 @@
+[
+  {
+    "mode": "reference",
+    "repeat": 1,
+    "rows": 8,
+    "compile": {
+      "wall_s": 107.79426519999924,
+      "sampled_peak_tree_rss_bytes": 3346972672,
+      "sampled_cpu_s": 89.78125,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896\\EMPairedBenchReference0.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896\\EMPairedBenchReference0.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 113.55460159999984,
+      "sampled_peak_tree_rss_bytes": 2875510784,
+      "sampled_cpu_s": 104.5625,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchReference0"
+      ]
+    },
+    "total_s": 221.3488667999991,
+    "seconds_per_zero": 27.668608349999886,
+    "source_bytes": 1363,
+    "olean_bytes": 825432,
+    "source_sha256": "3d291a7539db3ddd5f7a01fe5e0ec00b1435ea22a9c9109edb9081971c2434bf",
+    "olean_sha256": "5b847d665c1b35641ce11fd184e423b8e8e74dc1a516bfe2ee92f663f16936b9"
+  },
+  {
+    "mode": "paired",
+    "repeat": 1,
+    "rows": 8,
+    "compile": {
+      "wall_s": 85.8986591999992,
+      "sampled_peak_tree_rss_bytes": 3346968576,
+      "sampled_cpu_s": 81.703125,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "--root=<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896",
+        "-o",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896\\EMPairedBenchPaired0.olean",
+        "<REPO>\\packed-em\\.lake\\paired-em-benchmark\\20261211-131243-820896\\EMPairedBenchPaired0.lean"
+      ]
+    },
+    "replay": {
+      "wall_s": 135.33425220000026,
+      "sampled_peak_tree_rss_bytes": 2870730752,
+      "sampled_cpu_s": 111.265625,
+      "command": [
+        "<LEAN_BIN>/lake.exe",
+        "env",
+        "leanchecker",
+        "-v",
+        "EMPairedBenchPaired0"
+      ]
+    },
+    "total_s": 221.23291139999947,
+    "seconds_per_zero": 27.654113924999933,
+    "source_bytes": 1356,
+    "olean_bytes": 825480,
+    "source_sha256": "2289ae5ed96f257a44977e5944bbccf3dd846e2eb13e89ab178beef86fba1f74",
+    "olean_sha256": "fe245cc9abca376751e049d4db4b608977280ab5d060b51541dbb60901220c80"
+  }
+]

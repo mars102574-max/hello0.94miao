@@ -18,6 +18,12 @@ name = "PackedW000001R00000769"
 name = "ProofModules"
 globs = [
   "Buthe.+",
+  "AdjacentLower1175",
+  "AdjacentLower1184",
+  "AdjacentUpper1184",
+  "AdjacentUpper1194",
+  "AdjacentRows801",
+  "AdjacentWindowStageTwo",
   "FastArith",
   "First448Rows",
   "First768Rows",
